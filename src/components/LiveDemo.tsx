@@ -42,8 +42,8 @@ export function LiveDemo() {
   const [booking, setBooking] = useState<BookingData>(INITIAL_BOOKING);
   const [quickReplies, setQuickReplies] = useState<string[]>([
     'Amina, dental checkup',
+    'Grace, bridal hair & spa',
     'Brian, back pain physio',
-    'Grace, full body checkup',
   ]);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -71,8 +71,8 @@ export function LiveDemo() {
     setBooking(INITIAL_BOOKING);
     setQuickReplies([
       'Amina, dental checkup',
+      'Grace, bridal hair & spa',
       'Brian, back pain physio',
-      'Grace, full body checkup',
     ]);
     setMessages([
       {
@@ -175,56 +175,59 @@ export function LiveDemo() {
     stage === 'intro' ? 1 : stage === 'q1' ? 2 : stage === 'q2' ? 3 : stage === 'q3' ? 4 : 5;
 
   return (
-    <section id="demo" className="bg-white py-16 sm:py-24 border-b border-neutral-200">
+    <section id="demo" className="bg-[#F4EDE0] py-16 sm:py-24 border-b border-[#14213D]/12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#008F3B] mb-2">Live Qualification Demo</p>
+            <p className="text-sm font-semibold text-[#14213D]/70 mb-2">
+              Afya Care Clinic · Live Qualification Demo
+            </p>
             <h2
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141916]"
+              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#14213D]"
               style={{ textWrap: 'balance' }}
             >
-              Play the customer. Watch the AI qualify and book you in seconds.
+              Try it - Play the customer
             </h2>
           </div>
           <button
             type="button"
             onClick={resetDemo}
-            className="inline-flex items-center gap-2 self-start md:self-auto min-h-[40px] px-4 py-2 text-sm font-medium text-[#141916] bg-neutral-100 hover:bg-neutral-200 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 self-start md:self-auto min-h-[40px] px-4 py-2 text-sm font-medium text-[#14213D] bg-[#FAF6EE] hover:bg-[#EAE0CE] border border-[#14213D]/15 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             Restart Demo
           </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* WhatsApp-style Interactive Chat */}
-          <div className="lg:col-span-7 flex flex-col">
-            <div className="flex-1 rounded-2xl overflow-hidden border border-neutral-300 shadow-sm flex flex-col bg-[#EFEAE2]">
-              {/* WhatsApp Header */}
-              <div className="bg-[#075E54] text-white px-4 py-3.5 flex items-center justify-between gap-3">
+        {/* Bigger phone chat (8 cols) and smaller qualification card (4 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Larger Phone Chat */}
+          <div className="lg:col-span-8 flex flex-col">
+            <div className="rounded-3xl overflow-hidden border-2 border-[#14213D]/25 shadow-md flex flex-col bg-[#FAF6EE]">
+              {/* Phone Chat Header */}
+              <div className="bg-[#14213D] text-[#F4EDE0] px-5 py-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-full bg-[#F4EDE0] flex items-center justify-center shrink-0">
                     <RokiLogoMark variant="light" className="w-6 h-6" />
                   </div>
                   <div>
-                    <p className="font-display font-semibold text-sm sm:text-base leading-tight">
+                    <p className="font-display font-semibold text-base leading-tight text-[#F4EDE0]">
                       Afya Care Clinic · AI Agent
                     </p>
-                    <p className="text-xs text-emerald-100/90 mt-0.5">
+                    <p className="text-xs text-[#F4EDE0]/75 mt-0.5">
                       {isTyping ? 'typing...' : 'replies 24/7 on WhatsApp & Web'}
                     </p>
                   </div>
                 </div>
-                <span className="font-mono text-xs bg-white/15 px-2.5 py-1 rounded text-white tabular-nums shrink-0">
+                <span className="font-mono text-xs bg-[#F4EDE0]/15 px-3 py-1 rounded text-[#F4EDE0] tabular-nums shrink-0">
                   {stage === 'done' ? 'Booked' : `Step ${stepIndex}/4`}
                 </span>
               </div>
 
-              {/* Chat History */}
+              {/* Taller Chat History */}
               <div
                 ref={chatScrollRef}
-                className="flex-1 min-h-[320px] max-h-[410px] overflow-y-auto p-4 sm:p-5 space-y-3"
+                className="min-h-[380px] max-h-[470px] overflow-y-auto p-5 sm:p-6 space-y-3.5 bg-[#F4EDE0]"
                 aria-live="polite"
               >
                 {messages.map((msg) => {
@@ -235,17 +238,21 @@ export function LiveDemo() {
                       className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
                     >
                       <div
-                        className={`max-w-[85%] sm:max-w-[78%] rounded-xl px-3.5 py-2.5 text-sm leading-relaxed shadow-[0_1px_1px_rgba(0,0,0,0.08)] ${
+                        className={`max-w-[85%] sm:max-w-[78%] rounded-2xl px-4 py-3 text-sm sm:text-base leading-relaxed shadow-[0_1px_1px_rgba(20,33,61,0.08)] ${
                           isUser
-                            ? 'bg-[#D9FDD3] text-[#111B21] rounded-tr-xs'
-                            : 'bg-white text-[#111B21] rounded-tl-xs'
+                            ? 'bg-[#14213D] text-[#F4EDE0] rounded-tr-xs'
+                            : 'bg-[#FAF6EE] text-[#14213D] border border-[#14213D]/12 rounded-tl-xs'
                         }`}
                       >
                         <p>{msg.text}</p>
-                        <div className="flex items-center justify-end gap-1 mt-1 text-[11px] text-neutral-500 tabular-nums">
+                        <div
+                          className={`flex items-center justify-end gap-1 mt-1.5 text-[11px] tabular-nums ${
+                            isUser ? 'text-[#F4EDE0]/70' : 'text-[#14213D]/60'
+                          }`}
+                        >
                           <span>{msg.time}</span>
                           {isUser && (
-                            <CheckCheck className="w-3.5 h-3.5 text-[#53BDEB]" aria-hidden="true" />
+                            <CheckCheck className="w-3.5 h-3.5 text-[#F4EDE0]" aria-hidden="true" />
                           )}
                         </div>
                       </div>
@@ -255,7 +262,7 @@ export function LiveDemo() {
 
                 {isTyping && (
                   <div className="flex justify-start">
-                    <div className="bg-white text-neutral-500 rounded-xl rounded-tl-xs px-4 py-2.5 text-sm shadow-[0_1px_1px_rgba(0,0,0,0.08)]">
+                    <div className="bg-[#FAF6EE] text-[#14213D]/70 border border-[#14213D]/12 rounded-2xl rounded-tl-xs px-4 py-2.5 text-sm">
                       Typing…
                     </div>
                   </div>
@@ -264,14 +271,14 @@ export function LiveDemo() {
 
               {/* Quick Reply Chips */}
               {quickReplies.length > 0 && (
-                <div className="px-4 py-2.5 bg-[#F0F2F5] border-t border-neutral-200 flex flex-wrap gap-2">
+                <div className="px-5 py-3 bg-[#FAF6EE] border-t border-[#14213D]/12 flex flex-wrap gap-2">
                   {quickReplies.map((reply) => (
                     <button
                       key={reply}
                       type="button"
                       disabled={isTyping}
                       onClick={() => void handleUserSend(reply)}
-                      className="min-h-[36px] px-3 py-1.5 text-xs sm:text-sm font-medium text-[#075E54] bg-white hover:bg-[#00C853]/12 border border-[#075E54]/25 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                      className="min-h-[38px] px-3.5 py-1.5 text-xs sm:text-sm font-medium text-[#14213D] bg-[#F4EDE0] hover:bg-[#14213D] hover:text-[#F4EDE0] border border-[#14213D]/20 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
                     >
                       {reply}
                     </button>
@@ -282,7 +289,7 @@ export function LiveDemo() {
               {demoError && (
                 <p
                   role="alert"
-                  className="px-4 py-2 bg-red-50 border-t border-red-200 text-xs sm:text-sm font-medium text-red-700"
+                  className="px-5 py-2.5 bg-[#14213D] text-[#F4EDE0] border-t border-[#F4EDE0]/15 text-xs sm:text-sm font-medium"
                 >
                   {demoError}
                 </p>
@@ -291,7 +298,7 @@ export function LiveDemo() {
               {/* Message Input Bar */}
               <form
                 onSubmit={handleSubmit}
-                className="bg-[#F0F2F5] px-3 py-3 border-t border-neutral-200 flex items-center gap-2.5"
+                className="bg-[#FAF6EE] px-4 py-3.5 border-t border-[#14213D]/12 flex items-center gap-2.5"
               >
                 <label htmlFor="demo-chat-input" className="sr-only">
                   Type your reply
@@ -310,13 +317,13 @@ export function LiveDemo() {
                         ? 'Demo complete — click Restart Demo to try again'
                         : 'Type your answer or tap a quick option above...'
                   }
-                  className="flex-1 min-h-[44px] bg-white border border-neutral-300 rounded-xl px-4 py-2 text-sm text-[#141916] placeholder:text-neutral-400 focus:outline-none focus:border-[#00C853] disabled:bg-neutral-100"
+                  className="flex-1 min-h-[46px] bg-[#F4EDE0] border border-[#14213D]/20 rounded-xl px-4 py-2 text-sm sm:text-base text-[#14213D] placeholder:text-[#14213D]/45 focus:outline-none focus:border-[#14213D] disabled:opacity-60"
                 />
                 <button
                   type="submit"
                   disabled={!inputValue.trim() || stage === 'done' || isTyping}
                   aria-label="Send message"
-                  className="w-11 h-11 rounded-xl bg-[#00C853] hover:bg-[#00B54B] disabled:bg-neutral-300 text-[#0B140E] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  className="w-12 h-12 rounded-xl bg-[#14213D] hover:bg-[#1C2C50] disabled:bg-[#14213D]/30 text-[#F4EDE0] flex items-center justify-center transition-colors cursor-pointer shrink-0"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -324,96 +331,89 @@ export function LiveDemo() {
             </div>
           </div>
 
-          {/* Right Panel: Live Qualified Booking Summary */}
-          <div className="lg:col-span-5 flex flex-col">
+          {/* Smaller Qualification Summary Card */}
+          <div className="lg:col-span-4 flex flex-col">
             <div
-              className={`flex-1 rounded-2xl border p-6 sm:p-7 flex flex-col justify-between transition-colors ${
+              className={`rounded-2xl border p-5 flex flex-col justify-between transition-colors ${
                 stage === 'done'
-                  ? 'bg-[#121714] text-white border-[#00C853]'
-                  : 'bg-neutral-50 text-[#141916] border-neutral-200'
+                  ? 'bg-[#14213D] text-[#F4EDE0] border-[#14213D]'
+                  : 'bg-[#FAF6EE] text-[#14213D] border-[#14213D]/15'
               }`}
             >
               <div>
-                <div className="flex items-center justify-between gap-3 pb-4 border-b border-current/10">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-current/15">
                   <div>
                     <p
-                      className={`text-xs font-semibold uppercase tracking-wider ${
-                        stage === 'done' ? 'text-[#00C853]' : 'text-neutral-500'
+                      className={`text-[11px] font-semibold uppercase tracking-wider ${
+                        stage === 'done' ? 'text-[#F4EDE0]/75' : 'text-[#14213D]/65'
                       }`}
                     >
-                      {stage === 'done' ? 'Qualified Booking Summary' : 'Live Qualification Card'}
+                      {stage === 'done' ? 'Booking Summary' : 'Lead Card'}
                     </p>
-                    <h3 className="font-display text-xl font-bold mt-1">
-                      {stage === 'done'
-                        ? 'Client Ready For Your Team'
-                        : 'What Your Team Receives'}
+                    <h3 className="font-display text-base font-bold mt-0.5">
+                      {stage === 'done' ? 'Client Ready' : 'What Your Team Sees'}
                     </h3>
                   </div>
 
                   {stage === 'done' && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#00C853] text-[#0B140E] text-xs font-bold shrink-0">
-                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#F4EDE0] text-[#14213D] text-xs font-bold shrink-0">
+                      <Check className="w-3 h-3" aria-hidden="true" />
                       Booked
                     </span>
                   )}
                 </div>
 
-                <dl className="mt-5 space-y-4 text-sm">
-                  <div className="flex items-start justify-between gap-4 pb-3 border-b border-current/10">
-                    <dt className={stage === 'done' ? 'text-neutral-400' : 'text-neutral-500'}>
-                      Client Name
+                <dl className="mt-4 space-y-3 text-xs sm:text-sm">
+                  <div className="pb-2.5 border-b border-current/12">
+                    <dt className={stage === 'done' ? 'text-[#F4EDE0]/65' : 'text-[#14213D]/60'}>
+                      Client
                     </dt>
-                    <dd className="font-semibold text-right">
+                    <dd className="font-semibold mt-0.5">
                       {booking.name || 'Waiting for intro…'}
                     </dd>
                   </div>
 
-                  <div className="flex items-start justify-between gap-4 pb-3 border-b border-current/10">
-                    <dt className={stage === 'done' ? 'text-neutral-400' : 'text-neutral-500'}>
-                      What They Need &amp; Urgency
+                  <div className="pb-2.5 border-b border-current/12">
+                    <dt className={stage === 'done' ? 'text-[#F4EDE0]/65' : 'text-[#14213D]/60'}>
+                      Need &amp; Urgency
                     </dt>
-                    <dd className="font-semibold text-right max-w-[60%]">
-                      {booking.serviceAndUrgency || booking.initialNeed || 'Question 1 pending…'}
+                    <dd className="font-semibold mt-0.5">
+                      {booking.serviceAndUrgency || booking.initialNeed || 'Question 1…'}
                     </dd>
                   </div>
 
-                  <div className="flex items-start justify-between gap-4 pb-3 border-b border-current/10">
-                    <dt className={stage === 'done' ? 'text-neutral-400' : 'text-neutral-500'}>
+                  <div className="pb-2.5 border-b border-current/12">
+                    <dt className={stage === 'done' ? 'text-[#F4EDE0]/65' : 'text-[#14213D]/60'}>
                       SHA / Insurance or Cash
                     </dt>
-                    <dd className="font-semibold text-right">
-                      {booking.paymentMethod || 'Question 2 pending…'}
+                    <dd className="font-semibold mt-0.5">
+                      {booking.paymentMethod || 'Question 2…'}
                     </dd>
                   </div>
 
-                  <div className="flex items-start justify-between gap-4 pb-3 border-b border-current/10">
-                    <dt className={stage === 'done' ? 'text-neutral-400' : 'text-neutral-500'}>
-                      When They Can Come
+                  <div className="pb-2.5 border-b border-current/12">
+                    <dt className={stage === 'done' ? 'text-[#F4EDE0]/65' : 'text-[#14213D]/60'}>
+                      Visit Time
                     </dt>
-                    <dd className="font-semibold text-right">
-                      {booking.preferredTime || 'Question 3 pending…'}
+                    <dd className="font-semibold mt-0.5">
+                      {booking.preferredTime || 'Question 3…'}
                     </dd>
                   </div>
                 </dl>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-current/10">
+              <div className="mt-4 pt-3 border-t border-current/15">
                 {stage === 'done' ? (
-                  <div className="space-y-3">
-                    <p className="text-sm text-neutral-300 leading-relaxed">
-                      Instead of 15 minutes of back-and-forth calls, your receptionist sees a ready-to-serve booking.
-                    </p>
-                    <a
-                      href="#contact"
-                      className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-[#0B140E] bg-[#00C853] hover:bg-[#00B54B] rounded-xl transition-colors"
-                    >
-                      Build This For My Clinic
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </a>
-                  </div>
+                  <a
+                    href="#contact"
+                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-[#14213D] bg-[#FF6B5B] hover:bg-[#F25A49] rounded-xl transition-colors"
+                  >
+                    Get My Free Demo
+                    <ArrowRight className="w-4 h-4 text-[#14213D]" aria-hidden="true" />
+                  </a>
                 ) : (
-                  <p className="text-xs sm:text-sm text-neutral-500 leading-relaxed">
-                    Answer the 4 chat steps on the left (type anything or tap the quick options) to generate the qualified booking card.
+                  <p className="text-xs text-[#14213D]/65 leading-relaxed">
+                    Complete the 4 chat steps on the left to fill this card.
                   </p>
                 )}
               </div>

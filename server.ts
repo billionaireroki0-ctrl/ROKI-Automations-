@@ -8,10 +8,12 @@ import { withRotatedGeminiClient } from './server/config/secrets.ts';
 import { createRateLimiter, resolveHeaderClientId } from './server/middleware/rateLimit.ts';
 import {
   aiAssistantSchema,
+  automationRequestSchema,
   demoQualifySchema,
   inquirySchema,
   validateBody,
   type AiAssistantInput,
+  type AutomationRequestInput,
   type DemoQualifyInput,
   type InquiryInput,
 } from './server/validation/schemas.ts';
@@ -24,8 +26,14 @@ interface StoredInquiry extends InquiryInput {
   createdAt: string;
 }
 
+interface StoredAutomationRequest extends AutomationRequestInput {
+  id: string;
+  createdAt: string;
+}
+
 const MAX_STORED_INQUIRIES = 500;
 const inquiriesStore: StoredInquiry[] = [];
+const automationRequestsStore: StoredAutomationRequest[] = [];
 
 function parseNameAndNeed(input: string): { name: string; need: string } {
   const cleaned = input.trim();
@@ -151,6 +159,19 @@ async function startServer() {
     message: 'AI assistant rate limit reached. Please wait a moment before asking another question.',
   });
 
+  const automationLimiter = createRateLimiter({
+    name: 'automation-request',
+    windowMs: 15 * 60_000,
+    ipMax: 10,
+    userMax: 5,
+    getUserKey: (req) => {
+      const body = req.body as Partial<AutomationRequestInput> | undefined;
+      return body?.email?.trim().toLowerCase() || resolveHeaderClientId(req);
+    },
+    message:
+      'Too many demo requests submitted. Please wait a few minutes or WhatsApp us on 0713260939.',
+  });
+
   // 1. Public Health Endpoint
   app.get('/api/health', (_req, res) => {
     res.json({
@@ -251,6 +272,38 @@ async function startServer() {
           clinicType: record.clinicType,
           phone: record.phone,
           plan: record.plan,
+        },
+      });
+    },
+  );
+
+  // 3b. Public "Get your automation" Lead Form Endpoint
+  app.post(
+    '/api/automation-requests',
+    automationLimiter,
+    validateBody(automationRequestSchema),
+    (req, res) => {
+      const payload = req.body as AutomationRequestInput;
+      const record: StoredAutomationRequest = {
+        ...payload,
+        id: `auto_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`,
+        createdAt: new Date().toISOString(),
+      };
+
+      automationRequestsStore.push(record);
+      if (automationRequestsStore.length > MAX_STORED_INQUIRIES) {
+        automationRequestsStore.shift();
+      }
+
+      res.status(201).json({
+        id: record.id,
+        createdAt: record.createdAt,
+        message: "Thanks! We've received your automation details and will send your custom demo shortly.",
+        request: {
+          email: record.email,
+          companyWebsite: record.companyWebsite,
+          location: record.location,
+          task: record.task === 'Other' ? record.customTask : record.task,
         },
       });
     },

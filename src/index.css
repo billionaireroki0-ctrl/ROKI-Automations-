@@ -4,10 +4,10 @@
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-roki-green: #00C853;
-  --color-roki-green-dark: #009E40;
-  --color-roki-charcoal: #121714;
-  --color-roki-ink: #181E1A;
+  --color-roki-navy: #14213D;
+  --color-roki-cream: #F4EDE0;
+  --color-roki-cream-soft: #FAF6EE;
+  --color-roki-coral: #FF6B5B;
 }
 
 @layer base {
@@ -15,6 +15,8 @@
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    background-color: #F4EDE0;
+    color: #14213D;
   }
 
   h1, h2, h3, h4, .font-display {

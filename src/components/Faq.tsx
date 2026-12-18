@@ -20,12 +20,12 @@ const FAQS: FaqItem[] = [
   {
     question: 'What if AI makes a mistake?',
     answer:
-      'We train your AI strictly on your approved services, prices, opening hours, and SHA/insurance rules before launch. During monthly management, we review conversations and tune replies so the AI stays accurate and never guesses.',
+      'We train your AI strictly on your approved services, prices, opening hours, and SHA/insurance rules before launch, and tune replies so the AI stays accurate and never guesses.',
   },
   {
     question: 'How do I pay?',
     answer:
-      'You pay a 50% deposit via M-Pesa to start, pay the remaining 50% balance when your website and AI launch, and then pay the monthly management fee (35% of website value) to keep everything running with monthly reports.',
+      'Pay a 50% deposit via M-Pesa to start, pay the remaining 50% balance when you approve and go live, and then pay the flat monthly fee (KSh 12,000 to KSh 20,000/mo depending on your tier).',
   },
 ];
 
@@ -37,19 +37,19 @@ export function Faq() {
   };
 
   return (
-    <section id="faq" className="bg-neutral-50 py-16 sm:py-24 border-b border-neutral-200">
+    <section id="faq" className="bg-[#FAF6EE] py-16 sm:py-24 border-b border-[#14213D]/12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="mb-10">
-          <p className="text-sm font-semibold text-[#008F3B] mb-2">FAQ</p>
+          <p className="text-sm font-semibold text-[#14213D]/70 mb-2">FAQ</p>
           <h2
-            className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141916]"
+            className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#14213D]"
             style={{ textWrap: 'balance' }}
           >
             Straight answers before you start.
           </h2>
         </div>
 
-        <div className="divide-y divide-neutral-200 rounded-2xl bg-white border border-neutral-200 overflow-hidden">
+        <div className="divide-y divide-[#14213D]/12 rounded-2xl bg-[#F4EDE0] border border-[#14213D]/15 overflow-hidden">
           {FAQS.map((item, index) => {
             const isOpen = openIndex === index;
             return (
@@ -59,14 +59,14 @@ export function Faq() {
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${index}`}
                   onClick={() => toggle(index)}
-                  className="w-full min-h-[60px] px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-neutral-50 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#00C853]"
+                  className="w-full min-h-[60px] px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-[#FAF6EE]/60 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#14213D]"
                 >
-                  <span className="font-display text-base sm:text-lg font-bold text-[#141916]">
+                  <span className="font-display text-base sm:text-lg font-bold text-[#14213D]">
                     {item.question}
                   </span>
                   <ChevronDown
-                    className={`w-5 h-5 text-neutral-500 shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#008F3B]' : ''
+                    className={`w-5 h-5 text-[#14213D]/70 shrink-0 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-[#14213D]' : ''
                     }`}
                     aria-hidden="true"
                   />
@@ -74,7 +74,7 @@ export function Faq() {
                 {isOpen && (
                   <div
                     id={`faq-panel-${index}`}
-                    className="px-6 pb-6 pt-1 text-sm sm:text-base text-neutral-600 leading-relaxed"
+                    className="px-6 pb-6 pt-1 text-sm sm:text-base text-[#14213D]/80 leading-relaxed"
                   >
                     {item.answer}
                   </div>

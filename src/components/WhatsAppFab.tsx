@@ -10,8 +10,8 @@ export function WhatsAppFab({ selectedPlan }: WhatsAppFabProps) {
   const prefersReducedMotion = useReducedMotion();
 
   const message = selectedPlan
-    ? `Hi Roki Automations, I'd like to talk about the ${selectedPlan} AI Website package for my clinic.`
-    : `Hi Roki Automations, I'd like to get an AI website for my clinic.`;
+    ? `Hi Roki Automations, I'd like to talk about the ${selectedPlan} AI Website package.`
+    : `Hi Roki Automations, I'd like to get an AI website for my clinic or salon.`;
 
   const whatsappUrl = `https://wa.me/254713260939?text=${encodeURIComponent(message)}`;
 
@@ -30,7 +30,7 @@ export function WhatsAppFab({ selectedPlan }: WhatsAppFabProps) {
       }
       whileHover={prefersReducedMotion ? undefined : { scale: 1.06, y: -2 }}
       whileTap={prefersReducedMotion ? undefined : { scale: 0.95 }}
-      className="group fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 rounded-full bg-[#00C853] hover:bg-[#00B54B] text-[#0B140E] p-3.5 sm:px-4 sm:py-3.5 shadow-[0_10px_28px_-6px_rgba(0,0,0,0.32)] ring-1 ring-[#0B140E]/15 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141916]"
+      className="group fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 rounded-full bg-[#14213D] hover:bg-[#1C2C50] text-[#F4EDE0] p-3.5 sm:px-4 sm:py-3.5 shadow-[0_10px_28px_-6px_rgba(20,33,61,0.4)] ring-1 ring-[#F4EDE0]/25 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14213D]"
     >
       {/* Crisp WhatsApp receiver-in-bubble SVG icon */}
       <svg

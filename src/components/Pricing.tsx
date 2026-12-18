@@ -7,8 +7,7 @@ interface PricingTier {
   id: PlanTier;
   name: string;
   badge?: string;
-  setupPrice: string;
-  monthlyPrice: string;
+  priceLine: string;
   features: string[];
 }
 
@@ -16,8 +15,7 @@ const TIERS: PricingTier[] = [
   {
     id: 'Starter',
     name: 'STARTER',
-    setupPrice: 'KSh 65,000',
-    monthlyPrice: 'KSh 22,750/month (35%)',
+    priceLine: 'KSh 65,000 once + KSh 12,000/mo',
     features: [
       'Chatbot that qualifies leads',
       '3-page website',
@@ -31,8 +29,7 @@ const TIERS: PricingTier[] = [
     id: 'Growth',
     name: 'GROWTH',
     badge: 'MOST POPULAR',
-    setupPrice: 'KSh 80,000',
-    monthlyPrice: 'KSh 28,000/month (35%)',
+    priceLine: 'KSh 80,000 once + KSh 16,000/mo',
     features: [
       'Speed-to-lead agents',
       'Inbound receptionist that picks calls',
@@ -47,8 +44,7 @@ const TIERS: PricingTier[] = [
   {
     id: 'Premium',
     name: 'PREMIUM',
-    setupPrice: 'KSh 100,000',
-    monthlyPrice: 'KSh 35,000/month (35%)',
+    priceLine: 'KSh 100,000 once + KSh 20,000/mo',
     features: [
       '3D website features',
       'All AI agents included from Starter & Growth',
@@ -78,18 +74,18 @@ export function Pricing({ selectedPlan, onSelectPlan }: PricingProps) {
   };
 
   return (
-    <section id="pricing" className="bg-neutral-50 py-16 sm:py-24 border-b border-neutral-200">
+    <section id="pricing" className="bg-[#F4EDE0] py-16 sm:py-24 border-b border-[#14213D]/12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mb-12">
-          <p className="text-sm font-semibold text-[#008F3B] mb-2">Pricing</p>
+          <p className="text-sm font-semibold text-[#14213D]/70 mb-2">Pricing</p>
           <h2
-            className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141916]"
+            className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#14213D]"
             style={{ textWrap: 'balance' }}
           >
-            Simple, transparent packages built for Kenyan clinics.
+            Simple, clear pricing for clinics &amp; salons.
           </h2>
-          <p className="text-base text-neutral-600 mt-3 leading-relaxed">
-            Click any plan below to pre-select it in our quick start form.
+          <p className="text-base text-[#14213D]/75 mt-3 leading-relaxed">
+            50% M-Pesa deposit to start, 50% on launch.
           </p>
         </div>
 
@@ -104,10 +100,10 @@ export function Pricing({ selectedPlan, onSelectPlan }: PricingProps) {
                 onClick={() => handleChoosePlan(tier.id)}
                 className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors cursor-pointer ${
                   isPopular
-                    ? 'bg-[#121714] text-white border-2 border-[#00C853]'
+                    ? 'bg-[#14213D] text-[#F4EDE0] border-2 border-[#14213D] shadow-sm'
                     : isSelected
-                      ? 'bg-white text-[#141916] border-2 border-[#00C853]'
-                      : 'bg-white text-[#141916] border border-neutral-200 hover:border-[#00C853]/70'
+                      ? 'bg-[#FAF6EE] text-[#14213D] border-2 border-[#14213D]'
+                      : 'bg-[#FAF6EE] text-[#14213D] border border-[#14213D]/15 hover:border-[#14213D]/50'
                 }`}
               >
                 <div>
@@ -116,31 +112,15 @@ export function Pricing({ selectedPlan, onSelectPlan }: PricingProps) {
                       {tier.name}
                     </h3>
                     {tier.badge && (
-                      <span className="px-2.5 py-1 rounded-md bg-[#00C853] text-[#0B140E] text-xs font-extrabold tracking-wide whitespace-nowrap shrink-0">
+                      <span className="px-2.5 py-1 rounded-md bg-[#F4EDE0] text-[#14213D] text-xs font-extrabold tracking-wide whitespace-nowrap shrink-0">
                         {tier.badge}
                       </span>
                     )}
                   </div>
 
-                  <div className="pb-6 border-b border-current/10">
-                    <div className="flex items-baseline gap-2 flex-wrap">
-                      <span className="font-display text-3xl sm:text-4xl font-extrabold tabular-nums">
-                        {tier.setupPrice}
-                      </span>
-                      <span
-                        className={`text-sm font-medium ${
-                          isPopular ? 'text-neutral-300' : 'text-neutral-500'
-                        }`}
-                      >
-                        setup
-                      </span>
-                    </div>
-                    <p
-                      className={`mt-1.5 font-mono text-sm font-medium tabular-nums ${
-                        isPopular ? 'text-[#00C853]' : 'text-[#008F3B]'
-                      }`}
-                    >
-                      + {tier.monthlyPrice}
+                  <div className="pb-6 border-b border-current/15">
+                    <p className="font-display text-xl sm:text-2xl font-extrabold tabular-nums leading-snug">
+                      {tier.priceLine}
                     </p>
                   </div>
 
@@ -149,11 +129,11 @@ export function Pricing({ selectedPlan, onSelectPlan }: PricingProps) {
                       <li key={feature} className="flex items-start gap-3">
                         <Check
                           className={`w-5 h-5 shrink-0 mt-0.5 ${
-                            isPopular ? 'text-[#00C853]' : 'text-[#008F3B]'
+                            isPopular ? 'text-[#F4EDE0]' : 'text-[#14213D]'
                           }`}
                           aria-hidden="true"
                         />
-                        <span className={isPopular ? 'text-neutral-200' : 'text-neutral-700'}>
+                        <span className={isPopular ? 'text-[#F4EDE0]/90' : 'text-[#14213D]/85'}>
                           {feature}
                         </span>
                       </li>
@@ -161,7 +141,7 @@ export function Pricing({ selectedPlan, onSelectPlan }: PricingProps) {
                   </ul>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-current/10">
+                <div className="mt-8 pt-6 border-t border-current/15">
                   <button
                     type="button"
                     onClick={(e) => {
@@ -170,8 +150,8 @@ export function Pricing({ selectedPlan, onSelectPlan }: PricingProps) {
                     }}
                     className={`w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer ${
                       isPopular
-                        ? 'bg-[#00C853] hover:bg-[#00B54B] text-[#0B140E]'
-                        : 'bg-[#141916] hover:bg-[#232B26] text-white'
+                        ? 'bg-[#F4EDE0] hover:bg-[#EAE0CE] text-[#14213D]'
+                        : 'bg-[#14213D] hover:bg-[#1C2C50] text-[#F4EDE0]'
                     }`}
                   >
                     Select {tier.id}
@@ -182,10 +162,6 @@ export function Pricing({ selectedPlan, onSelectPlan }: PricingProps) {
             );
           })}
         </div>
-
-        <p className="mt-8 text-center text-sm sm:text-base font-medium text-[#141916]">
-          50% to start, 50% on launch. Monthly = 35% of website value.
-        </p>
       </div>
     </section>
   );

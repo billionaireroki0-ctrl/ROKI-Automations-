@@ -42,10 +42,11 @@ function sanitizedString(min: number, max: number, label: string) {
 export const CLINIC_TYPES = [
   'Medical Clinic',
   'Dental Clinic',
-  'Eye Clinic',
-  'Physio Clinic',
+  'Hair & Beauty Salon',
+  'Aesthetics & Spa',
+  'Eye & Physio Clinic',
   'Diagnostic / Lab',
-  'Other Clinic',
+  'Other Clinic / Salon',
 ] as const;
 
 export const PLAN_TIERS = ['Starter', 'Growth', 'Premium'] as const;
@@ -53,9 +54,9 @@ export const PLAN_TIERS = ['Starter', 'Growth', 'Premium'] as const;
 export const inquirySchema = z
   .object({
     name: sanitizedString(2, 80, 'Name'),
-    clinicName: sanitizedString(2, 100, 'Clinic Name'),
+    clinicName: sanitizedString(2, 100, 'Clinic or Salon Name'),
     clinicType: z.enum(CLINIC_TYPES, {
-      error: 'Please choose a valid clinic type.',
+      error: 'Please choose a valid clinic or salon type.',
     }),
     phone: z
       .string({
@@ -120,6 +121,67 @@ export const aiAssistantSchema = z
   .strict();
 
 export type AiAssistantInput = z.infer<typeof aiAssistantSchema>;
+
+export const AUTOMATION_TASKS = [
+  'WhatsApp booking',
+  'Website + AI agent',
+  'Missed-call follow-up',
+  'Appointment reminders',
+  'Lead qualification',
+  'Other',
+] as const;
+
+const UNSAFE_SCHEME_RE = /^(javascript|data|vbscript):/i;
+
+export const automationRequestSchema = z
+  .object({
+    email: z
+      .string({
+        error: 'Email must be text.',
+      })
+      .transform((v) => sanitizePlainText(v).toLowerCase())
+      .refine((v) => v.length >= 5 && v.length <= 120, {
+        message: 'Email must be between 5 and 120 characters.',
+      })
+      .refine((v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), {
+        message: 'Please enter a valid email address.',
+      }),
+    companyWebsite: z
+      .string({
+        error: 'Company website must be text.',
+      })
+      .transform(sanitizePlainText)
+      .refine((v) => v.length >= 3 && v.length <= 160, {
+        message: 'Company website must be between 3 and 160 characters.',
+      })
+      .refine((v) => !UNSAFE_SCHEME_RE.test(v), {
+        message: 'Please enter a valid website URL or domain.',
+      }),
+    location: sanitizedString(2, 100, 'Location'),
+    task: z.enum(AUTOMATION_TASKS, {
+      error: 'Please choose a task from the list.',
+    }),
+    customTask: sanitizedString(3, 200, 'Custom task').optional(),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    if (data.task === 'Other' && !data.customTask) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['customTask'],
+        message: 'Please type the task you want automated.',
+      });
+    }
+    if (data.task !== 'Other' && data.customTask !== undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['customTask'],
+        message: 'Custom task should only be provided when Other is selected.',
+      });
+    }
+  });
+
+export type AutomationRequestInput = z.infer<typeof automationRequestSchema>;
 
 /**
  * Express middleware that enforces strict schema validation & sanitization,
