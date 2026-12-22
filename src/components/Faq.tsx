@@ -1,33 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-
-interface FaqItem {
-  question: string;
-  answer: string;
-}
-
-const FAQS: FaqItem[] = [
-  {
-    question: 'How fast?',
-    answer:
-      'We launch in 3 to 10 days depending on your tier: 3-4 days for Starter, 5-7 days for Growth, and 7-10 days for Premium.',
-  },
-  {
-    question: 'Do I need a website already?',
-    answer:
-      'No. We build your complete mobile-first website and connect the AI agent from scratch. If you already have a website, we can also upgrade it with the AI qualification system.',
-  },
-  {
-    question: 'What if AI makes a mistake?',
-    answer:
-      'We train your AI strictly on your approved services, prices, opening hours, and SHA/insurance rules before launch, and tune replies so the AI stays accurate and never guesses.',
-  },
-  {
-    question: 'How do I pay?',
-    answer:
-      'Pay a 50% deposit via M-Pesa to start, pay the remaining 50% balance when you approve and go live, and then pay the flat monthly fee (KSh 12,000 to KSh 20,000/mo depending on your tier).',
-  },
-];
+import { OBJECTION_FAQS } from '../data/knowledgeBase';
 
 export function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -45,12 +18,16 @@ export function Faq() {
             className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#14213D]"
             style={{ textWrap: 'balance' }}
           >
-            Straight answers before you start.
+            Straight answers for clinic owners.
           </h2>
+          <p className="text-sm sm:text-base text-[#14213D]/75 mt-2">
+            No hype, no hidden terms — just honest answers before you book a 15-minute call with
+            David.
+          </p>
         </div>
 
         <div className="divide-y divide-[#14213D]/12 rounded-2xl bg-[#F4EDE0] border border-[#14213D]/15 overflow-hidden">
-          {FAQS.map((item, index) => {
+          {OBJECTION_FAQS.map((item, index) => {
             const isOpen = openIndex === index;
             return (
               <div key={item.question}>

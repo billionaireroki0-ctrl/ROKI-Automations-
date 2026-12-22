@@ -1,6 +1,6 @@
 {
   "name": "Roki Automations",
-  "description": "Websites with AI Agents That Qualify Clients. Based in Rongai, Nairobi.",
+  "description": "AI-powered websites, WhatsApp assistants, and voice receptionists for dental and medical clinics in Kenya and the United States. Based in Rongai, Nairobi.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

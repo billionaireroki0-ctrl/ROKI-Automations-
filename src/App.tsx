@@ -7,12 +7,12 @@ import React, { useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { LiveDemo } from './components/LiveDemo';
-import { NightInquirySection } from './components/NightInquirySection';
-import { MissedCallsMath } from './components/MissedCallsMath';
-import { HowItWorks } from './components/HowItWorks';
+import { ServicesSection } from './components/ServicesSection';
+import { AboutAndMath } from './components/AboutAndMath';
 import { Pricing, type PlanTier } from './components/Pricing';
+import { HowItWorks } from './components/HowItWorks';
 import { Faq } from './components/Faq';
-import { AutomationForm } from './components/AutomationForm';
+import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { WhatsAppFab } from './components/WhatsAppFab';
 
@@ -25,12 +25,12 @@ export default function App() {
       <main className="flex-1">
         <Hero />
         <LiveDemo />
-        <NightInquirySection />
-        <MissedCallsMath />
-        <HowItWorks />
+        <ServicesSection />
+        <AboutAndMath />
         <Pricing selectedPlan={selectedPlan} onSelectPlan={setSelectedPlan} />
+        <HowItWorks />
         <Faq />
-        <AutomationForm selectedPlan={selectedPlan} />
+        <ContactSection selectedPlan={selectedPlan} />
       </main>
       <Footer />
       <WhatsAppFab selectedPlan={selectedPlan} />

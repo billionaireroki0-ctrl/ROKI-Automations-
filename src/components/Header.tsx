@@ -3,10 +3,10 @@ import { Menu, X } from 'lucide-react';
 import { RokiLogo } from './RokiLogo';
 
 const NAV_LINKS = [
-  { label: 'Demo', href: '#demo' },
-  { label: '10:42 PM Flow', href: '#after-hours' },
+  { label: 'Services', href: '#services' },
+  { label: 'Packages', href: '#pricing' },
   { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Pricing', href: '#pricing' },
+  { label: 'Demo', href: '#demo' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -20,7 +20,6 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 bg-[#14213D]/95 backdrop-blur-md border-b border-[#F4EDE0]/12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Brand mark + wordmark */}
         <a
           href="#"
           className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F4EDE0] rounded-md shrink-0"
@@ -29,7 +28,6 @@ export function Header() {
           <RokiLogo variant="dark" size="md" />
         </a>
 
-        {/* Zone 2: 5 concise single-line navigation links */}
         <nav
           aria-label="Primary navigation"
           className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#F4EDE0]/80"
@@ -45,13 +43,12 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Zone 3: Coral CTA "Get My Free Demo" + mobile menu toggle */}
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="#contact"
             className="hidden sm:inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-[#14213D] bg-[#FF6B5B] hover:bg-[#F25A49] active:scale-[0.99] rounded-lg transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4EDE0]"
           >
-            Get My Free Demo
+            Book a Discovery Call
           </a>
 
           <button
@@ -67,7 +64,6 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <nav
           id="mobile-navigation"
@@ -90,7 +86,7 @@ export function Header() {
               onClick={handleLinkClick}
               className="mt-2 min-h-[48px] flex items-center justify-center px-5 py-3 text-base font-bold text-[#14213D] bg-[#FF6B5B] hover:bg-[#F25A49] rounded-lg transition-colors"
             >
-              Get My Free Demo
+              Book a Discovery Call
             </a>
           </div>
         </nav>

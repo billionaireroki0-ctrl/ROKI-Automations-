@@ -40,13 +40,8 @@ function sanitizedString(min: number, max: number, label: string) {
 }
 
 export const CLINIC_TYPES = [
-  'Medical Clinic',
   'Dental Clinic',
-  'Hair & Beauty Salon',
-  'Aesthetics & Spa',
-  'Eye & Physio Clinic',
-  'Diagnostic / Lab',
-  'Other Clinic / Salon',
+  'Medical Clinic',
 ] as const;
 
 export const PLAN_TIERS = ['Starter', 'Growth', 'Premium'] as const;
@@ -54,9 +49,9 @@ export const PLAN_TIERS = ['Starter', 'Growth', 'Premium'] as const;
 export const inquirySchema = z
   .object({
     name: sanitizedString(2, 80, 'Name'),
-    clinicName: sanitizedString(2, 100, 'Clinic or Salon Name'),
+    clinicName: sanitizedString(2, 100, 'Clinic Name'),
     clinicType: z.enum(CLINIC_TYPES, {
-      error: 'Please choose a valid clinic or salon type.',
+      error: 'Roki Automations serves dental and medical clinics only.',
     }),
     phone: z
       .string({
@@ -80,7 +75,7 @@ export const inquirySchema = z
 
 export type InquiryInput = z.infer<typeof inquirySchema>;
 
-const DEMO_STAGES = ['intro', 'q1', 'q2', 'q3'] as const;
+const DEMO_STAGES = ['intro', 'q1', 'q2', 'q3', 'q4', 'q5'] as const;
 
 export const demoQualifySchema = z
   .object({
@@ -96,10 +91,11 @@ export const demoQualifySchema = z
     userInput: sanitizedString(1, 300, 'Message'),
     context: z
       .object({
-        name: sanitizedString(1, 80, 'Client Name').optional(),
-        initialNeed: sanitizedString(1, 160, 'Initial Need').optional(),
-        serviceAndUrgency: sanitizedString(1, 200, 'Service & Urgency').optional(),
-        paymentMethod: sanitizedString(1, 120, 'Payment Method').optional(),
+        name: sanitizedString(1, 80, 'Name').optional(),
+        clinicAndLocation: sanitizedString(1, 160, 'Clinic & Location').optional(),
+        serviceNeed: sanitizedString(1, 180, 'Automation Need').optional(),
+        missedEnquiries: sanitizedString(1, 120, 'Missed Enquiries').optional(),
+        paymentMix: sanitizedString(1, 120, 'Payment Method').optional(),
       })
       .strict()
       .optional(),
@@ -123,6 +119,12 @@ export const aiAssistantSchema = z
 export type AiAssistantInput = z.infer<typeof aiAssistantSchema>;
 
 export const AUTOMATION_TASKS = [
+  'Website with AI Agent',
+  'WhatsApp AI Assistant',
+  'AI Voice Receptionist',
+  'Appointment Confirmations and Reminders',
+  'Lead Follow-Up',
+  'Monthly Reports',
   'WhatsApp booking',
   'Website + AI agent',
   'Missed-call follow-up',
@@ -182,6 +184,37 @@ export const automationRequestSchema = z
   });
 
 export type AutomationRequestInput = z.infer<typeof automationRequestSchema>;
+
+/**
+ * Simple lead form schema aligned with Prompt 1 (Name, Email or WhatsApp number, What they need help with).
+ */
+export const simpleLeadSchema = z
+  .object({
+    name: sanitizedString(2, 80, 'Name'),
+    contact: z
+      .string({
+        error: 'Email or WhatsApp number must be text.',
+      })
+      .transform(sanitizePlainText)
+      .refine((v) => v.length >= 5 && v.length <= 120, {
+        message: 'Please enter a valid email address or WhatsApp number.',
+      })
+      .refine(
+        (v) => {
+          const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+          const digits = v.replace(/\D/g, '');
+          const isPhone = /^[0-9+\-\s()]+$/.test(v) && digits.length >= 9 && digits.length <= 15;
+          return isEmail || isPhone;
+        },
+        {
+          message: 'Please enter a valid email address or WhatsApp number.',
+        },
+      ),
+    helpWith: sanitizedString(3, 300, 'What you need help with'),
+  })
+  .strict();
+
+export type SimpleLeadInput = z.infer<typeof simpleLeadSchema>;
 
 /**
  * Express middleware that enforces strict schema validation & sanitization,

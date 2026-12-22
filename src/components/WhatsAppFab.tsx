@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import type { PlanTier } from './Pricing';
+import { COMPANY, buildWhatsAppUrl, type PlanTier } from '../data/knowledgeBase';
 
 interface WhatsAppFabProps {
   selectedPlan?: PlanTier;
@@ -10,17 +10,17 @@ export function WhatsAppFab({ selectedPlan }: WhatsAppFabProps) {
   const prefersReducedMotion = useReducedMotion();
 
   const message = selectedPlan
-    ? `Hi Roki Automations, I'd like to talk about the ${selectedPlan} AI Website package.`
-    : `Hi Roki Automations, I'd like to get an AI website for my clinic or salon.`;
+    ? `Hello Roki Automations, I would like to ask about the ${selectedPlan} package for my dental or medical clinic.`
+    : 'Hello Roki Automations, I would like to learn about AI automation for my dental or medical clinic.';
 
-  const whatsappUrl = `https://wa.me/254713260939?text=${encodeURIComponent(message)}`;
+  const whatsappUrl = buildWhatsAppUrl(message);
 
   return (
     <motion.a
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp with Roki Automations (0713260939)"
+      aria-label={`Chat on WhatsApp with ${COMPANY.name} (${COMPANY.whatsappDisplay})`}
       initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.88, y: 16 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={
@@ -32,7 +32,6 @@ export function WhatsAppFab({ selectedPlan }: WhatsAppFabProps) {
       whileTap={prefersReducedMotion ? undefined : { scale: 0.95 }}
       className="group fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 rounded-full bg-[#14213D] hover:bg-[#1C2C50] text-[#F4EDE0] p-3.5 sm:px-4 sm:py-3.5 shadow-[0_10px_28px_-6px_rgba(20,33,61,0.4)] ring-1 ring-[#F4EDE0]/25 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14213D]"
     >
-      {/* Crisp WhatsApp receiver-in-bubble SVG icon */}
       <svg
         viewBox="0 0 24 24"
         fill="none"
